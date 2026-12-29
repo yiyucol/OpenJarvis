@@ -48,16 +48,17 @@ test("secret data never falls back to an approved cloud route", () => {
 });
 
 test("internal data requires explicit approval for cloud routing", () => {
+  const cloudOnly = routes.filter((route) => route.execution === "approved-cloud");
   assert.throws(
     () => selectInferenceRoute({
-      routes,
+      routes: cloudOnly,
       dataClass: "internal",
       preferredProvider: "cloud-provider",
     }),
     /Request was not sent/,
   );
   const route = selectInferenceRoute({
-    routes,
+    routes: cloudOnly,
     dataClass: "internal",
     preferredProvider: "cloud-provider",
     allowInternalCloud: true,
