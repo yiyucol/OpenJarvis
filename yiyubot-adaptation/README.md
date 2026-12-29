@@ -15,6 +15,8 @@ This directory is an additive integration workspace. It does **not** replace Ope
 
 - `inference/router.mjs`: dependency-free route selection policy adapted from the useful idea in OpenJarvis' `MultiEngine`, with explicit privacy boundaries and fail-closed behavior.
 - `inference/router.test.mjs`: Node built-in tests for routing and privacy decisions.
+- `security/capabilities.mjs`: deny-by-default capability checks adapted from OpenJarvis' capability model.
+- `security/capabilities.test.mjs`: Node built-in tests for grants, resource scope, and denial precedence.
 - `AUDIT.md`: source-to-adaptation decisions and known incompatibilities.
 
 ## Running tests
