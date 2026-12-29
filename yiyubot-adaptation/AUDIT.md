@@ -46,6 +46,12 @@ Reviewed against the fork's `main` source tree and the following files:
 - Cloudflare Worker and D1 remain untouched until the currently authorized Worker source and current D1/API contracts are reviewed.
 - Voice/Echo Muse work is outside this extraction; it is already a separate YIYUBOT workstream.
 
+## Implemented in the adaptation branch
+
+- A privacy-aware inference route selector with explicit local/cloud classification, capability filtering, HTTPS-only endpoints, and no implicit cloud fallback for private/secret data.
+- A deny-by-default capability policy with resource-scoped grants and explicit-denial precedence.
+- Both modules are isolated from production and do not call provider endpoints or read secrets.
+
 ## Status
 
-This audit is source inspection, not a production integration or security certification. The router module is an isolated first adaptation. No Worker, D1 table, production secret, or deployment was changed.
+This audit is source inspection, not a production integration or security certification. The two adaptation primitives have been exercised with 14 Node.js unit tests (7 routing + 7 capability tests). No Worker, D1 table, production secret, or deployment was changed.
