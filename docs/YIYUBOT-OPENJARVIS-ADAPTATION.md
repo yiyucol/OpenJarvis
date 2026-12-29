@@ -55,9 +55,12 @@ YIYUBOT must keep D1 as source of truth. Any future semantic index is a rebuilda
 
 - A separate Git branch: `yiyubot/adaptation-phase-1`.
 - TypeScript boundary contracts in `integrations/yiyubot/contracts.ts`.
+- Initial deterministic privacy-aware router in `integrations/yiyubot/inference-router.ts` (explicit provider allowlist, health checks, explicit fallback list, and no implicit cloud escalation).
 - This inventory and compatibility record.
 
 ## Next implementation gates
+
+Current router limitation: `maxEstimatedCostUsd` is reserved in the policy contract but not enforced yet; cost estimation and budget accounting must be implemented and tested before production use.
 
 Before implementing provider calls:
 - review the current authoritative YIYUBOT Worker source and its authentication/rate-limit contracts;
