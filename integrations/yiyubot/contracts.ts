@@ -36,6 +36,8 @@ export interface ModelResponse {
 
 export interface ModelProvider {
   readonly id: string;
+  /** True for remote providers; used by the privacy gate. */
+  readonly isCloud: boolean;
   supports(model: string): boolean;
   health(): Promise<boolean>;
   generate(request: ModelRequest): Promise<ModelResponse>;
